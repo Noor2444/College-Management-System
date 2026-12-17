@@ -1,0 +1,90 @@
+
+<div class="login-page">
+  <div class="login-card">
+
+    <div class="logo">
+      <h1>College <span>Campus</span></h1>
+    </div>
+
+    <div class="welcome-section">
+      <h2>Welcome Back!</h2>
+      <p>Sign in to continue to your College Management System.</p>
+    </div>
+
+    <form #loginForm="ngForm" (ngSubmit)="onLogin()">
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+
+        <div class="input-wrapper">
+          <span class="input-icon">✉</span>
+
+          <input
+            id="email"
+            type="email"
+            name="email"
+            placeholder="Enter your email address"
+            [(ngModel)]="email"
+            #emailField="ngModel"
+            required
+            email
+          >
+        </div>
+
+        @if (emailField.invalid && (emailField.touched || submitted)) {
+          <small style="color: red;">
+            @if (emailField.hasError('required')) {
+              Email is required!
+            } @else {
+              Please enter a valid email address!
+            }
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <div class="input-wrapper">
+          <span class="input-icon">♙</span>
+
+          <input
+            id="password"
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            [(ngModel)]="password"
+            #passwordField="ngModel"
+            required
+          >
+        </div>
+        <div class="forgot-password-link">
+          <a routerLink="/forgot-password">Forgot Password?</a>
+        </div>
+
+
+        @if (passwordField.invalid && (passwordField.touched || submitted)) {
+          <small style="color: red;">
+            Password is required!
+          </small>
+        }
+      </div>
+
+      <button type="submit" class="login-btn">
+        Sign In <span>→</span>
+      </button>
+
+    </form>
+
+    <!-- Registration Link -->
+    <p class="register-text">
+      Don't have an account?
+      <a routerLink="/register">Create Account</a>
+    </p>
+
+    <p class="bottom-text">
+      © 2026 College Management System. All rights reserved.
+    </p>
+
+  </div>
+</div>

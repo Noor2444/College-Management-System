@@ -1,0 +1,132 @@
+
+<div class="teacher-dashboard">
+
+  <!-- Welcome Header -->
+  <div class="welcome-banner">
+    <div class="welcome-content">
+      <span class="welcome-tag">TEACHER PORTAL</span>
+      <h1>Welcome Back, Teacher! 👋</h1>
+      <p>
+        Manage your classes, monitor your subjects and keep your students
+        on track.
+      </p>
+
+      <a routerLink="/create-class" class="banner-btn">
+        + Create New Class
+      </a>
+    </div>
+
+    <div class="banner-decoration">
+      <div class="decoration-circle circle-one"></div>
+      <div class="decoration-circle circle-two"></div>
+      <div class="decoration-icon">🎓</div>
+    </div>
+  </div>
+
+  <!-- Dashboard Heading -->
+  <div class="section-heading">
+    <div>
+      <span class="section-label">OVERVIEW</span>
+      <h2>Your Dashboard</h2>
+      <p>Here's what's happening in your teaching workspace.</p>
+    </div>
+  </div>
+
+  <!-- Statistics -->
+  <div class="dashboard-cards">
+
+    <div class="stat-card classes-card">
+      <div class="stat-top">
+        <div class="stat-icon">📚</div>
+        <span class="stat-label">CLASS OVERVIEW</span>
+      </div>
+
+      <h3>{{ classes.length }}</h3>
+      <h4>My Classes</h4>
+      <p>Classes available in your workspace</p>
+
+      <div class="stat-decoration"></div>
+    </div>
+
+    <div class="stat-card subjects-card">
+      <div class="stat-top">
+        <div class="stat-icon">📖</div>
+        <span class="stat-label">SUBJECT OVERVIEW</span>
+      </div>
+
+      <h3>{{ getSubjectCount() }}</h3>
+      <h4>My Subjects</h4>
+      <p>Subjects assigned to your classes</p>
+
+      <div class="stat-decoration"></div>
+    </div>
+
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="section-heading action-heading">
+    <div>
+      <span class="section-label">QUICK ACCESS</span>
+      <h2>Manage Your Workspace</h2>
+      <p>Choose an action to continue your work.</p>
+    </div>
+  </div>
+
+  <div class="action-grid">
+
+    <a routerLink="/create-class" class="action-card">
+      <div class="action-icon purple-icon">📚</div>
+      <div class="action-details">
+        <h3>Create a Class</h3>
+        <p>Create and manage your teaching classes.</p>
+      </div>
+      <span class="action-arrow">→</span>
+    </a>
+
+    <a routerLink="/students" class="action-card">
+      <div class="action-icon blue-icon">👨‍🎓</div>
+      <div class="action-details">
+        <h3>View Students</h3>
+        <p>Explore student information and records.</p>
+      </div>
+      <span class="action-arrow">→</span>
+    </a>
+
+    <a routerLink="/teacher/attendance" class="action-card">
+      <div class="action-icon green-icon">📋</div>
+      <div class="action-details">
+        <h3>Mark Attendance</h3>
+        <p>Record and manage student attendance.</p>
+      </div>
+      <span class="action-arrow">→</span>
+    </a>
+
+  </div>
+
+  <!-- Class Summary -->
+  <div class="class-summary">
+    <div class="summary-header">
+      <div>
+        <span class="section-label">YOUR TEACHING SPACE</span>
+        <h2>Class Summary</h2>
+      </div>
+
+      <a routerLink="/view-classes" class="view-link">
+        View Classes →
+      </a>
+      </div>
+
+    <div class="summary-content">
+      <div class="summary-icon">🏫</div>
+
+      <div>
+        <h3>{{ classes.length }} Classes Available</h3>
+        <p>
+          You currently have {{ classes.length }} classes in your workspace.
+          Visit Manage Classes to see more details.
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div>

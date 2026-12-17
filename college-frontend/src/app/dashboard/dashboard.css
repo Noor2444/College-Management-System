@@ -1,0 +1,56 @@
+
+.dashboard-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.dashboard-container h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #292644;
+  margin-bottom: 10px;
+}
+
+.dashboard-container > p {
+  color: #85839a;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  padding: 25px;
+  background: white;
+  border: 1px solid #eeedf5;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(40, 30, 100, 0.04);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(40, 30, 100, 0.09);
+}
+
+.card h2 {
+  color: #77748e;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.card h3 {
+  color: #5145b5;
+  font-size: 32px;
+  margin: 16px 0 8px;
+}
+
+.card p {
+  color: #9996aa;
+  font-size: 13px;
+}

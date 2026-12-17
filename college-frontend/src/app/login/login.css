@@ -1,0 +1,267 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.login-page {
+  width: 100%;
+  height: 100vh;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  background: linear-gradient(135deg, #eaf2ff, #f5f8ff, #e6efff);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  max-height: calc(100vh - 30px);
+  overflow-y: auto;
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(25, 65, 130, 0.10);
+  border: 1px solid #edf1f8;
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.logo h1 {
+  font-size: 23px;
+  color: #172b4d;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.logo h1 span {
+  color: #2563eb;
+  margin-left: 5px;
+}
+
+.welcome-section {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.welcome-section h2 {
+  font-size: 25px;
+  color: #172b4d;
+  margin-bottom: 7px;
+}
+
+.welcome-section p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #778399;
+}
+
+.form-group {
+  margin-bottom: 13px;
+}
+
+.form-group label {
+  display: block;
+  color: #27364b;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8292aa;
+  font-size: 16px;
+}
+
+.input-wrapper input {
+  width: 100%;
+  height: 44px;
+  padding: 0 15px 0 43px;
+  border: 1px solid #dce3ef;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  color: #26364d;
+  background: #fbfcff;
+  transition: 0.3s;
+}
+
+.input-wrapper input:focus {
+  border-color: #2563eb;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.input-wrapper input::placeholder {
+  color: #a4afbf;
+}
+
+.form-group small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.login-btn {
+  width: 100%;
+  height: 44px;
+  margin-top: 3px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn span {
+  margin-left: 10px;
+  font-size: 18px;
+}
+
+.login-btn:hover {
+  background: #174fc5;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.20);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0;
+  color: #a1adbd;
+  font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e8edf4;
+}
+
+.register-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  text-align: center;
+  color: #778399;
+  font-size: 13px;
+}
+
+.register-text a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.register-text a:hover {
+  text-decoration: underline;
+}
+
+.bottom-text {
+  text-align: center;
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid #edf0f5;
+  color: #a0aaba;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 10px;
+  }
+
+  .login-card {
+    padding: 22px 20px;
+    max-height: calc(100vh - 20px);
+  }
+
+  .welcome-section h2 {
+    font-size: 23px;
+  }
+}
+
+@media (max-height: 650px) {
+  .login-card {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .logo {
+    margin-bottom: 10px;
+  }
+
+  .welcome-section {
+    margin-bottom: 12px;
+  }
+
+  .form-group {
+    margin-bottom: 9px;
+  }
+
+  .bottom-text {
+    margin-top: 10px;
+    padding-top: 7px;
+  }
+}
+
+
+.demo-accounts {
+  margin: 14px auto;
+  padding: 12px 14px;
+  width: 100%;
+  border-radius: 8px;
+  background: #f2f4ff;
+  color: #45416f;
+  font-size: 12px;
+  line-height: 1.8;
+  box-sizing: border-box;
+}
+
+.forgot-password-link {
+  text-align: right;
+  margin: 8px 0 15px;
+}
+
+.forgot-password-link a {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.forgot-password-link a:hover {
+  text-decoration: underline;
+}

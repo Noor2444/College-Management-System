@@ -1,0 +1,196 @@
+
+.attendance-container {
+  padding: 30px;
+  width: 100%;
+  color: #1e293b;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #263b80;
+}
+
+.page-header p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.selection-card,
+.students-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  margin-bottom: 25px;
+}
+
+.selection-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(200px, 1fr));
+  gap: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group select,
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+  border-color: #5046b5;
+}
+
+.form-group small {
+  color: #dc2626;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.summary-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.summary-card h3 {
+  color: #64748b;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.summary-card h2 {
+  font-size: 28px;
+  color: #5046b5;
+}
+
+.present-card h2 {
+  color: #16a34a;
+}
+
+.absent-card h2 {
+  color: #dc2626;
+}
+
+.table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.table-heading h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.table-heading span {
+  color: #64748b;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+td {
+  font-size: 14px;
+}
+
+td select {
+  padding: 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+}
+
+.present-select {
+  color: #15803d;
+  background: #f0fdf4;
+}
+
+.absent-select {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.save-btn {
+  margin-top: 22px;
+  padding: 12px 25px;
+  background: #5046b5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.save-btn:hover {
+  background: #403795;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 15px;
+  color: #64748b;
+}
+
+.empty-state h3 {
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 700px) {
+  .selection-card,
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-container {
+    padding: 18px;
+  }
+}

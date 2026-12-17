@@ -1,0 +1,41 @@
+
+<aside class="sidebar">
+
+  <!-- Logo -->
+  <div class="logo">
+    <span class="logo-icon">C</span>
+    <span>College Connect</span>
+  </div>
+
+  <!-- User Information -->
+  <div class="user-summary">
+    <strong>{{ userName }}</strong>
+    <small>{{ roleLabel }} Account</small>
+  </div>
+
+  <!-- Navigation Menu -->
+  <p class="menu-title">MAIN MENU</p>
+
+  @for (item of menuItems; track item.route) {
+    <a
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <span class="menu-icon">{{ item.icon }}</span>
+      <span>{{ item.label }}</span>
+    </a>
+  }
+
+  <!-- Logout Button -->
+  <button
+    type="button"
+    class="logout-btn"
+    (click)="logout()"
+  >
+    <span class="menu-icon">↪</span>
+    Logout
+    <span class="logout-arrow">→</span>
+  </button>
+
+</aside>

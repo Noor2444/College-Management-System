@@ -1,0 +1,186 @@
+
+<div class="view-classes-container">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div>
+      <span class="section-label">COLLEGE MANAGEMENT</span>
+      <h1>{{ isAdmin ? 'Manage Classes' : 'My Classes' }}</h1>
+      <p>View and manage all classes available in your college.</p>
+    </div>
+
+    <a routerLink="/create-class" class="create-btn">
+      <span>+</span> Create New Class
+    </a>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="stats-card">
+    <span class="stats-icon">📚</span>
+
+    <div>
+      <h2>{{ classes.length }}</h2>
+      <p>Total Classes</p>
+    </div>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div *ngIf="classes.length === 0" class="empty-state">
+    <div>📂</div>
+    <h2>No Classes Available</h2>
+    <p>There are no classes created yet.</p>
+
+    <a routerLink="/create-class">
+      Create Your First Class
+    </a>
+  </div>
+
+  <!-- CLASSES GRID -->
+  <div class="classes-grid" *ngIf="classes.length > 0">
+
+    <div
+      class="class-card"
+      *ngFor="let item of classes; let i = index"
+    >
+
+      <div class="card-top">
+       <div class="class-icon">C</div>
+
+        <span class="class-number">
+          CLASS {{ i + 1 }}
+        </span>
+      </div>
+
+      <h2>{{ item.className }}</h2>
+
+      <div class="class-detail">
+        <span>📖</span>
+        <p>
+          <strong>Subject:</strong> {{ item.subject }}
+        </p>
+      </div>
+
+      <div class="class-detail">
+        <span>👨‍🏫</span>
+        <p>
+          <strong>Teacher:</strong> {{ item.teacherName }}
+        </p>
+      </div>
+
+      <!-- ADMIN ACTIONS -->
+      <div class="class-actions" *ngIf="isAdmin">
+
+        <button
+          type="button"
+          class="edit-btn"
+          (click)="startEdit(item, i)"
+        >
+          <span>✏️</span> Edit Class
+        </button>
+
+        <button
+          type="button"
+          class="delete-btn"
+          (click)="deleteClass(i)"
+        >
+          <span>🗑️</span> Delete
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- EDIT CLASS POPUP -->
+<div
+  class="modal-overlay"
+  *ngIf="editingClass"
+  (click)="cancelEdit()"
+>
+
+  <div
+    class="edit-modal"
+    (click)="$event.stopPropagation()"
+  >
+
+    <div class="modal-header">
+      <div>
+        <span class="section-label">CLASS MANAGEMENT</span>
+        <h2>Edit Class</h2>
+        <p>Update the information of this class.</p>
+      </div>
+
+      <button
+        type="button"
+        class="close-btn"
+        (click)="cancelEdit()"
+      >
+        ×
+      </button>
+    </div>
+
+    <form (ngSubmit)="saveEdit()">
+
+      <div class="form-group">
+        <label>Class Name</label>
+
+        <input
+          type="text"
+          name="className"
+          [(ngModel)]="editingClass.className"
+          placeholder="Enter class name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Subject</label>
+
+        <input
+          type="text"
+          name="subject"
+          [(ngModel)]="editingClass.subject"
+          placeholder="Enter subject"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Assigned Teacher</label>
+
+        <input
+          type="text"
+          name="teacherName"
+          [(ngModel)]="editingClass.teacherName"
+          placeholder="Enter teacher name"
+        />
+      </div>
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="cancelEdit()"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="save-btn"
+        >
+          Save Changes
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

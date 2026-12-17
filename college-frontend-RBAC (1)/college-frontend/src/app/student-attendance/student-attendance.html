@@ -1,0 +1,98 @@
+
+<div class="attendance-page">
+
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">STUDENT PORTAL</p>
+      <h1>My Attendance</h1>
+      <p>Track your attendance and class participation.</p>
+    </div>
+
+    <span class="role-chip">Student</span>
+  </div>
+
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon purple">▤</div>
+      <div>
+        <h2>{{ totalClasses }}</h2>
+        <p>Total Records</p>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon green">✓</div>
+      <div>
+        <h2>{{ presentCount }}</h2>
+        <p>Present</p>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon red">✕</div>
+      <div>
+        <h2>{{ absentCount }}</h2>
+        <p>Absent</p>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon blue">%</div>
+      <div>
+        <h2>{{ attendancePercentage }}%</h2>
+        <p>Attendance Percentage</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="attendance-section">
+
+    <div class="section-heading">
+      <div>
+        <h2>Attendance History</h2>
+        <p>Your recorded attendance details</p>
+      </div>
+    </div>
+
+    <div class="table-wrapper" *ngIf="attendanceRecords.length > 0">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Date</th>
+            <th>Teacher</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let record of attendanceRecords">
+            <td>{{ record.className }}</td>
+            <td>{{ record.date | date:'dd MMM yyyy' }}</td>
+            <td>{{ record.teacherName }}</td>
+            <td>
+              <span
+                class="status"
+                [class.present]="record.status === 'Present'"
+                [class.absent]="record.status === 'Absent'">
+                {{ record.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <div class="empty-state" *ngIf="attendanceRecords.length === 0">
+      <div class="empty-icon">◷</div>
+      <h3>No Attendance Records Yet</h3>
+      <p>Your attendance records will appear here when your teacher marks your attendance.</p>
+    </div>
+
+  </div>
+
+</div>

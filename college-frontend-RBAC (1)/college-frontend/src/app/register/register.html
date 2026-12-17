@@ -1,0 +1,101 @@
+
+<div class="register-container">
+  <div class="register-card">
+
+    <div class="logo-section">
+      <h1>College<span>Connect</span></h1>
+    </div>
+
+    <div class="heading-section">
+      <h2>Complete Your Registration</h2>
+      <p>Use the email registered by your Principal.</p>
+    </div>
+
+    <form #registerForm="ngForm" (ngSubmit)="onRegister()">
+
+      <div class="form-group">
+        <label for="email">Registered Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your registered email"
+          [(ngModel)]="email"
+          #emailField="ngModel"
+          required
+          email
+        >
+
+        @if (emailField.invalid && (emailField.touched || submitted)) {
+          <small style="color: red;">
+            Please enter a valid email address.
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Create Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Create a password"
+          [(ngModel)]="password"
+          #passwordField="ngModel"
+          required
+          minlength="8"
+        >
+
+        @if (passwordField.invalid && (passwordField.touched || submitted)) {
+          <small style="color: red;">
+            Password must contain at least 8 characters.
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          placeholder="Confirm your password"
+          [(ngModel)]="confirmPassword"
+          #confirmPasswordField="ngModel"
+          required
+        >
+
+        @if (confirmPasswordField.invalid &&
+             (confirmPasswordField.touched || submitted)) {
+          <small style="color: red;">
+            Please confirm your password.
+          </small>
+        }
+
+        @if (confirmPassword &&
+             password !== confirmPassword &&
+             (confirmPasswordField.touched || submitted)) {
+          <small style="color: red;">
+            Passwords do not match!
+          </small>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="register-btn"
+        [disabled]="registerForm.invalid || password !== confirmPassword"
+      >
+        Complete Registration
+        <span>→</span>
+      </button>
+
+    </form>
+
+    <div class="footer-text">
+      <p>College Management System</p>
+      <p>Secure Registration Portal © 2026</p>
+    </div>
+
+  </div>
+</div>

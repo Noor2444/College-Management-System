@@ -1,0 +1,106 @@
+
+<div class="create-page">
+
+  <!-- PAGE HEADING -->
+  <div class="page-heading">
+    <div>
+      <span class="section-label">COLLEGE MANAGEMENT</span>
+      <h1>Create New Class</h1>
+      <p>Set up a new class and add it to your college workspace.</p>
+    </div>
+
+    <div class="heading-icon">
+      <span>▤</span>
+    </div>
+  </div>
+
+  <!-- CREATE CLASS FORM -->
+  <div class="form-card">
+
+    <div class="form-card-header">
+      <div class="form-icon">＋</div>
+
+      <div>
+        <h2>Class Information</h2>
+        <p>Enter the details below to create a new class.</p>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <form (ngSubmit)="createClass()">
+
+      <!-- CLASS NAME -->
+      <div class="form-group">
+        <label for="className">Class Name</label>
+
+        <div class="input-wrapper">
+          <span class="input-icon">▤</span>
+
+          <input
+            id="className"
+            type="text"
+            [(ngModel)]="classData.className"
+            name="className"
+            placeholder="e.g. Alpha-G3"
+            required
+          />
+        </div>
+
+        <small>Enter a name for your new class.</small>
+      </div>
+
+      <!-- SUBJECT -->
+      <div class="form-group">
+        <label for="subject">Subject</label>
+
+        <div class="input-wrapper">
+          <span class="input-icon">▧</span>
+
+          <input
+            id="subject"
+            type="text"
+            [(ngModel)]="classData.subject"
+            name="subject"
+            placeholder="e.g. Mathematics"
+            required
+          />
+        </div>
+
+        <small>Enter the main subject taught in this class.</small>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="form-footer">
+
+        <p>
+          <span class="required-star">*</span>
+          All fields are required.
+        </p>
+
+        <button type="submit" class="create-btn">
+          <span>＋</span>
+          Create Class
+          <span class="button-arrow">→</span>
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- BOTTOM INFORMATION -->
+  <div class="info-card">
+    <div class="info-icon">i</div>
+
+    <div>
+      <h3>Before you create a class</h3>
+      <p>
+        Make sure the class name and subject are correct.
+        Teachers can create classes under their own accounts.
+      </p>
+    </div>
+  </div>
+
+</div>

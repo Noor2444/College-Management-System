@@ -1,0 +1,69 @@
+
+<div class="container">
+  <h1>Add Teacher</h1>
+
+  <form #teacherForm="ngForm" (ngSubmit)="addTeacher(teacherForm)">
+
+    <label>Teacher Name</label>
+    <input
+      type="text"
+      [(ngModel)]="teacher.name"
+      name="name"
+      placeholder="Enter teacher name"
+      required
+    >
+
+    <label>Teacher Email</label>
+    <input
+      type="email"
+      [(ngModel)]="teacher.email"
+      name="email"
+      placeholder="Enter teacher email"
+      required
+      email
+    >
+
+    <label>Teacher Age</label>
+    <input
+      type="number"
+      [(ngModel)]="teacher.age"
+      name="age"
+      placeholder="Enter age"
+      min="1"
+      required
+    >
+
+    <label>College Name</label>
+    <input
+      type="text"
+      [(ngModel)]="teacher.collegeName"
+      name="collegeName"
+      placeholder="Enter college name"
+      required
+    >
+
+    <label>Work / Designation</label>
+    <input
+      type="text"
+      [(ngModel)]="teacher.work"
+      name="work"
+      placeholder="Enter designation"
+      required
+    >
+
+    <button type="submit" [disabled]="teacherForm.invalid">
+      Add Teacher
+    </button>
+
+  </form>
+
+  <!-- <h2>Teacher List</h2>
+
+  <div *ngFor="let t of teachers" class="teacher-card">
+    <h3>{{ t.name }}</h3>
+    <p>Email: {{ t.email }}</p>
+    <p>Age: {{ t.age }}</p>
+    <p>College: {{ t.collegeName }}</p>
+    <p>Work: {{ t.work }}</p>
+  </div> -->
+</div>

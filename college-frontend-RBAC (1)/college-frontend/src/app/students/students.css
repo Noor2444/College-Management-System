@@ -1,0 +1,132 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.students-container {
+  width: 100%;
+  max-width: 100%;
+  padding: 24px 28px;
+  margin: 0 auto;
+  overflow-x: hidden;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 5px 24px rgba(65, 55, 145, 0.06);
+}
+
+.students-container h2 {
+  color: #5145b5;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.students-container p {
+  color: #718096;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+/* Table wrapper */
+.students-container table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.students-container th {
+  background: #574bbd;
+  color: #fff;
+  padding: 15px 13px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.students-container td {
+  padding: 14px 13px;
+  border-bottom: 1px solid #edf0f6;
+  color: #475467;
+  font-size: 13px;
+  text-align: left;
+}
+
+.students-container tbody tr {
+  transition: background 0.2s ease;
+}
+
+.students-container tbody tr:hover {
+  background: #f7f6ff;
+}
+
+.students-container tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Dropdown */
+.students-container select {
+  width: 100%;
+  max-width: 150px;
+  padding: 9px 11px;
+  color: #475467;
+  background: #fafaff;
+  border: 1px solid #dedaf5;
+  border-radius: 7px;
+  outline: none;
+  cursor: pointer;
+}
+
+.students-container select:focus {
+  border-color: #6558cf;
+  box-shadow: 0 0 0 3px rgba(101, 88, 207, 0.1);
+}
+
+/* Assign button */
+.students-container .assign-btn {
+  background: #574bbd;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.students-container .assign-btn:hover {
+  background: #403795;
+}
+
+.students-container .empty-message {
+  text-align: center;
+  padding: 28px;
+  color: #8490a3;
+}
+
+/* Responsive table */
+@media (max-width: 768px) {
+  .students-container {
+    padding: 18px 14px;
+  }
+
+  .students-container h2 {
+    font-size: 23px;
+  }
+
+  .students-container {
+    overflow-x: auto;
+  }
+}

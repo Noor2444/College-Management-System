@@ -1,0 +1,155 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.register-container {
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e0f2fe, #dbeafe, #eff6ff);
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  padding: 25px 38px;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(30, 64, 175, 0.13);
+  border: 1px solid #e5e7eb;
+}
+
+.register-card h1 {
+  color: #1e3a8a;
+  text-align: center;
+  font-size: 27px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #64748b;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 11px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+  color: #1e293b;
+  background: #f8fafc;
+  transition: 0.3s ease;
+}
+
+.form-group input::placeholder {
+  color: #94a3b8;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.register-card button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-top: 5px;
+}
+
+.register-card button:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(37, 99, 235, 0.25);
+}
+
+.footer-text {
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+  margin-top: 17px;
+}
+
+.footer-text a {
+  color: #2563eb;
+  font-weight: 700;
+  text-decoration: none;
+  margin-left: 4px;
+  cursor: pointer;
+}
+
+.footer-text a:hover {
+  color: #1e40af;
+  text-decoration: underline;
+}
+
+/* Responsive design */
+@media (max-width: 500px) {
+  .register-card {
+    padding: 22px 22px;
+  }
+
+  .register-card h1 {
+    font-size: 23px;
+  }
+}
+
+/* Short screen adjustment */
+@media (max-height: 700px) {
+  .register-container {
+    padding: 8px 15px;
+  }
+
+  .register-card {
+    padding: 18px 30px;
+  }
+
+  .subtitle {
+    margin-bottom: 12px;
+  }
+
+  .form-group {
+    margin-bottom: 9px;
+  }
+
+  .form-group input {
+    padding: 9px 12px;
+  }
+
+  .footer-text {
+    margin-top: 12px;
+  }
+}

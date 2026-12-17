@@ -1,0 +1,89 @@
+<div class="students-container">
+
+  <h2>All Students</h2>
+
+  <p>Students received: {{ students.length }}</p>
+
+  @if (isLoading) {
+    <p>Loading students from database...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="empty-message">{{ errorMessage }}</p>
+  }
+
+  @if (isLoadingClasses) {
+    <p>Loading classes...</p>
+  }
+
+  @if (classErrorMessage) {
+    <p class="empty-message">{{ classErrorMessage }}</p>
+  }
+
+  <table>
+    <thead>
+      <tr>
+        <th>Student ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Phone</th>
+        <th>Department ID</th>
+        <th>Assigned Class</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      @for (student of students; track student.studentId) {
+        <tr>
+
+          <td>{{ student.studentId }}</td>
+          <td>{{ student.name || '—' }}</td>
+          <td>{{ student.email || '—' }}</td>
+          <td>{{ student.age ?? '—' }}</td>
+          <td>{{ student.gender || '—' }}</td>
+          <td>{{ student.phone || '—' }}</td>
+          <td>{{ student.departmentId ?? '—' }}</td>
+
+          <td>
+            <select
+              [(ngModel)]="classAssignments[student.studentId]"
+              [name]="'class-' + student.studentId"
+            >
+
+              <option [ngValue]="null">Select Class</option>
+
+              @for (classItem of classes; track classItem.classId) {
+                <option [ngValue]="classItem.classId">
+                  {{ classItem.className }} - {{ classItem.subject || 'No Subject' }}
+                </option>
+              }
+
+            </select>
+          </td>
+
+          <td>
+            <button
+              class="assign-btn"
+              (click)="assignClass(student.studentId)"
+            >
+              Assign Class
+            </button>
+          </td>
+
+        </tr>
+      }
+
+      @if (!isLoading && students.length === 0 && !errorMessage) {
+        <tr>
+          <td colspan="9">No students found.</td>
+        </tr>
+      }
+
+    </tbody>
+  </table>
+
+</div>

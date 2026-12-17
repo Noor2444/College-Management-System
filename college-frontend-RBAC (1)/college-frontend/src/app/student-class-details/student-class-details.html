@@ -1,0 +1,49 @@
+
+<div class="details-page">
+
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">STUDENT PORTAL</p>
+      <h1>Class Details</h1>
+      <p>View information about your selected class.</p>
+    </div>
+
+    <span class="role-chip">Student</span>
+  </div>
+
+  <div class="details-card" *ngIf="classDetails">
+
+    <div class="details-icon">▤</div>
+
+    <span class="class-badge">Available</span>
+
+    <h2>{{ classDetails.className }}</h2>
+
+    <div class="detail-item">
+      <span>Subject</span>
+      <strong>{{ classDetails.subject }}</strong>
+    </div>
+
+    <div class="detail-item">
+      <span>Teacher Name</span>
+      <strong>{{ classDetails.teacherName }}</strong>
+    </div>
+
+    <div class="detail-item">
+      <span>Platform</span>
+      <strong>College Connect</strong>
+    </div>
+
+    <a routerLink="/student/classes" class="back-btn">
+      ← Back to My Classes
+    </a>
+
+  </div>
+
+  <div class="empty-state" *ngIf="!classDetails">
+    <h2>Class Not Found</h2>
+    <p>This class may have been removed.</p>
+    <a routerLink="/student/classes">Back to My Classes</a>
+  </div>
+
+</div>

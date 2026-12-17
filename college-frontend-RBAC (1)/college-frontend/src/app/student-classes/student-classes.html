@@ -1,0 +1,68 @@
+
+<div class="classes-page">
+
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">STUDENT PORTAL</p>
+      <h1>My Classes</h1>
+      <p>View all the classes available to you.</p>
+    </div>
+
+    <span class="role-chip">Student</span>
+  </div>
+
+  <div class="classes-summary">
+    <div class="summary-icon">▤</div>
+    <div>
+      <h2>{{ classes.length }}</h2>
+      <p>Total Classes</p>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <h2>My Class List</h2>
+      <p>Classes created by your college</p>
+    </div>
+  </div>
+
+  <div class="classes-grid" *ngIf="classes.length > 0">
+
+    <div class="class-card" *ngFor="let classItem of classes">
+
+      <div class="class-card-top">
+        <div class="class-icon">▤</div>
+        <span class="class-badge">Available</span>
+      </div>
+
+      <h3>{{ classItem.className }}</h3>
+
+      <div class="subject-info">
+        <span class="subject-icon">✦</span>
+        <span>{{ classItem.subject }}</span>
+      </div>
+
+      <div class="class-card-footer">
+        <span>College Connect</span>
+        <a
+        class="arrow-icon"[routerLink]="['/student/classes', classItem.className]"title="View class details"> →</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="empty-state" *ngIf="classes.length === 0">
+
+    <div class="empty-icon">▤</div>
+
+    <h3>No Classes Available</h3>
+
+    <p>
+      Your classes will appear here when the Principal
+      or Teacher creates them.
+    </p>
+
+  </div>
+
+</div>

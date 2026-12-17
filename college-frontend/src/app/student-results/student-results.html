@@ -1,0 +1,62 @@
+
+<div class="results-container">
+
+  <div class="page-header">
+    <div>
+      <h1>My Results</h1>
+      <p>View your academic performance and examination results.</p>
+    </div>
+  </div>
+
+  <div class="results-summary">
+    <div class="summary-card">
+      <h3>Total Subjects</h3>
+      <h2>{{ results.length }}</h2>
+    </div>
+
+    <div class="summary-card">
+      <h3>Average Percentage</h3>
+      <h2>{{ averagePercentage }}%</h2>
+    </div>
+  </div>
+
+  <div class="results-table">
+    <h2>Academic Record</h2>
+
+    <div *ngIf="results.length === 0" class="empty-state">
+      <h3>No Results Available</h3>
+      <p>Your examination results have not been uploaded yet.</p>
+    </div>
+
+    <div class="table-wrapper" *ngIf="results.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Class</th>
+            <th>Obtained Marks</th>
+            <th>Total Marks</th>
+            <th>Percentage</th>
+            <th>Grade</th>
+            <th>Teacher</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let result of results">
+            <td>{{ result.subject }}</td>
+            <td>{{ result.className }}</td>
+            <td>{{ result.obtainedMarks }}</td>
+            <td>{{ result.totalMarks }}</td>
+            <td>{{ result.percentage }}%</td>
+            <td><span class="grade">{{ result.grade }}</span></td>
+            <td>{{ result.teacherName }}</td>
+            <td>{{ result.date }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

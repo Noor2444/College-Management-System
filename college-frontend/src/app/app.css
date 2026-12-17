@@ -1,0 +1,46 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: #f6f7fc;
+}
+
+/* Sidebar */
+app-sidebar {
+  flex-shrink: 0;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  margin-left: 0;
+  padding: 30px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #f6f7fc;
+}
+
+/* Remove padding specifically for login page */
+.main-content:has(.login-page) {
+  padding: 0;
+}
+
+.main-content::-webkit-scrollbar {
+  width: 7px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background: #d6d2ed;
+  border-radius: 10px;
+}

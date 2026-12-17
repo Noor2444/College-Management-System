@@ -1,0 +1,154 @@
+
+<div class="dashboard-container">
+
+  <!-- Welcome Header -->
+  <header class="dashboard-header">
+    <div>
+      <span class="eyebrow">ADMINISTRATION / OVERVIEW</span>
+      <h1>Admin Dashboard</h1>
+      <p>Welcome back! Here's what's happening in your college today.</p>
+    </div>
+
+    <div class="header-icon">
+      <span>🎓</span>
+    </div>
+  </header>
+
+  <!-- Statistics -->
+  <section class="stats-section">
+
+    <div class="stat-card teachers-card">
+      <div class="stat-top">
+        <div class="stat-icon">👨‍🏫</div>
+        <span class="stat-label">TEACHING STAFF</span>
+      </div>
+
+      <h2>{{ totalTeachers }}</h2>
+      <h3>Total Teachers</h3>
+      <p>Teachers registered in your college</p>
+
+      <div class="card-decoration"></div>
+    </div>
+
+    <div class="stat-card students-card">
+      <div class="stat-top">
+        <div class="stat-icon">🎓</div>
+        <span class="stat-label">ENROLLMENT</span>
+      </div>
+
+      <h2>{{ totalStudents }}</h2>
+      <h3>Total Students</h3>
+      <p>Students registered in your college</p>
+
+      <div class="card-decoration"></div>
+    </div>
+
+    <div class="stat-card classes-card">
+      <div class="stat-top">
+        <div class="stat-icon">📚</div>
+        <span class="stat-label">ACADEMICS</span>
+      </div>
+
+      <h2>{{ totalClasses }}</h2>
+      <h3>Total Classes</h3>
+      <p>Classes available in your college</p>
+
+      <div class="card-decoration"></div>
+    </div>
+
+  </section>
+
+  <!-- Quick Actions -->
+  <section class="quick-actions">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">GET THINGS DONE</span>
+        <h2>Quick Actions</h2>
+        <p>Manage your college with a single click.</p>
+      </div>
+    </div>
+
+    <div class="action-grid">
+
+      <a routerLink="/add-teacher" class="action-card">
+        <div class="action-icon purple-icon">👨‍🏫</div>
+
+        <div class="action-content">
+          <h3>Add Teacher</h3>
+          <p>Register a new teacher and add them to your college.</p>
+        </div>
+
+        <span class="action-arrow">→</span>
+      </a>
+
+      <a routerLink="/students" class="action-card">
+        <div class="action-icon blue-icon">🎓</div>
+
+        <div class="action-content">
+          <h3>View Students</h3>
+          <p>Explore and manage all registered students.</p>
+        </div>
+
+        <span class="action-arrow">→</span>
+      </a>
+
+      <a routerLink="/teachers" class="action-card">
+        <div class="action-icon pink-icon">👥</div>
+
+        <div class="action-content">
+          <h3>View Teachers</h3>
+          <p>Access teacher profiles and staff information.</p>
+        </div>
+
+        <span class="action-arrow">→</span>
+      </a>
+
+    </div>
+  </section>
+  <section class="overview-section">
+
+    <div class="overview-heading">
+      <div>
+        <span class="eyebrow">COLLEGE CONNECT</span>
+        <h2>College Overview</h2>
+        <p>Your college management at a glance.</p>
+      </div>
+
+      <div class="overview-badge">
+        <span class="status-dot"></span>
+        Management Portal
+      </div>
+    </div>
+
+    <div class="overview-grid">
+
+      <div class="overview-item">
+        <div class="overview-icon">👨‍🏫</div>
+        <div>
+          <strong>{{ totalTeachers }}</strong>
+          <span>Registered Teachers</span>
+        </div>
+      </div>
+
+      <div class="overview-item">
+        <div class="overview-icon">🎓</div>
+        <div>
+          <strong>{{ totalStudents }}</strong>
+          <span>Registered Students</span>
+        </div>
+      </div>
+
+      <div class="overview-item">
+        <div class="overview-icon">📖</div>
+        <div>
+          <strong>{{ totalClasses }}</strong>
+          <span>Available Classes</span>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

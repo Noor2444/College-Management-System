@@ -1,0 +1,119 @@
+
+<div class="profile-page">
+
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">STUDENT PORTAL</p>
+      <h1>My Profile</h1>
+      <p>Manage your personal and academic information.</p>
+    </div>
+
+    <span class="role-chip">Student</span>
+  </div>
+
+  <div class="profile-card" *ngIf="student">
+
+    <div class="profile-header">
+
+      <div class="profile-avatar">
+        {{ student.name.charAt(0).toUpperCase() }}
+      </div>
+
+      <div class="profile-heading-info">
+        <h2>{{ student.name }}</h2>
+        <p>{{ student.email }}</p>
+        <span class="status">Active Student</span>
+      </div>
+
+      <button
+        *ngIf="!editMode"
+        class="edit-btn"
+        (click)="enableEdit()">
+        ✎ Edit Profile
+      </button>
+
+    </div>
+
+    <div class="profile-details">
+
+      <h3>Personal Information</h3>
+
+      <div class="details-grid">
+
+        <div class="detail-item">
+          <label>Full Name</label>
+
+          <input
+            *ngIf="editMode"
+            type="text"
+            [(ngModel)]="editName"
+            placeholder="Enter your name">
+
+          <p *ngIf="!editMode">{{ student.name }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Email Address</label>
+          <p>{{ student.email }}</p>
+          <small>Contact the Principal to change your email.</small>
+        </div>
+
+        <div class="detail-item">
+          <label>Age</label>
+
+          <input
+            *ngIf="editMode"
+            type="number"
+            [(ngModel)]="editAge"
+            min="1"
+            max="100"
+            placeholder="Enter your age">
+
+          <p *ngIf="!editMode">
+            {{ student.age ?? 'Not available' }}
+          </p>
+        </div>
+
+        <div class="detail-item">
+          <label>College Name</label>
+          <p>{{ student.collegeName || 'Not available' }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Roll Number</label>
+          <p>{{ student.rollNo ?? 'Not assigned' }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Class Number</label>
+          <p>{{ student.classNo ?? 'Not assigned' }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Role</label>
+          <p>Student</p>
+        </div>
+
+      </div>
+
+      <div class="edit-actions" *ngIf="editMode">
+
+        <button class="save-btn" (click)="saveProfile()">
+          Save Changes
+        </button>
+
+        <button class="cancel-btn" (click)="cancelEdit()">
+          Cancel
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="empty-profile" *ngIf="!student">
+    Student information not found.
+  </div>
+
+</div>
